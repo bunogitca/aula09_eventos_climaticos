@@ -52,7 +52,3 @@ Body: `{ "email": "joao.silva@email.com", "senha": "senha123" }`
 
 <img alt="Login válido" src="./docs/testes/screenshot06.png"></details>
 <details><summary>Login inválido, retorna 404 (POST /login)</summary>
-
-Body: `{ "email": "joao.silva@email.com", "senha": "errada" }`
-
-<img alt="Login inválido" src="./docs/testes/screenshot07.png"></details>
