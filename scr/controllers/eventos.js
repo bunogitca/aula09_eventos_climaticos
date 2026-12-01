@@ -87,9 +87,27 @@ const excluir = (req, res) => {
     }
 }
 
+// [NOVO] Resumo: lista todos os eventos e retorna a média das temperaturas
+const resumo = (req, res) => {
+    const query = 'SELECT * FROM evento;'
+
+    con.query(query, (err, results) => {
+        if (err) {
+            console.error(err)
+            res.status(500).json({ error: 'Erro ao gerar resumo dos eventos' })
+        } else {
+            const total = results.length
+            const soma = results.reduce((acc, e) => acc + Number(e.temperaturaMaxima), 0)
+            const media = total > 0 ? Number((soma / total).toFixed(2)) : 0
+            res.json({ totalEventos: total, mediaTemperaturaMaxima: media, eventos: results })
+        }
+    })
+}
+
 module.exports = {
     cadastrar,
     listar,
     atualizar,
-    excluir
+    excluir,
+    resumo
 }

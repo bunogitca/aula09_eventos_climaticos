@@ -1,7 +1,7 @@
 const express = require("express")
 const cors = require("cors")
 
-const routes = require("../eventos_climaticos/scr/routes")
+const routes = require("./scr/routes")
 
 const app = express()
 app.use(cors())
